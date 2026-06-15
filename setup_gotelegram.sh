@@ -40,21 +40,7 @@ get_ip() {
 
 # --- 1) ПРОМО ПРИ ЗАПУСКЕ ---
 show_promo() {
-    clear
-    echo -e "${MAGENTA}╔══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${MAGENTA}║          ХОСТИНГ СО СКИДКОЙ ДО -60% ОТ ANTEN-KA              ║${NC}"
-    echo -e "${MAGENTA}╚══════════════════════════════════════════════════════════════╝${NC}"
-    echo -e "${CYAN}  >>> Ссылка: $PROMO_LINK ${NC}"
-    echo -e "\n${MAGENTA}❖ •••••••••••••••••• АКТУАЛЬНЫЕ ПРОМОКОДЫ •••••••••••••••••• ❖${NC}"
-    printf "  ${YELLOW}%-12s${NC} : ${WHITE}%s${NC}\n" "OFF60" "Скидка 60% на ПЕРВЫЙ МЕСЯЦ"
-    printf "  ${YELLOW}%-12s${NC} : ${WHITE}%s${NC}\n" "antenka20" "Буст 20% + 3% (оплата за 3 МЕС)"
-    printf "  ${YELLOW}%-12s${NC} : ${WHITE}%s${NC}\n" "antenka6" "Буст 15% + 5% (оплата за 6 МЕС)"
-    printf "  ${YELLOW}%-12s${NC} : ${WHITE}%s${NC}\n" "antenka12" "Буст 5% + 5% (оплата за 12 МЕС)"
-    echo -e "${MAGENTA}❖ •••••••••••••••••••••••••••••••••••••••••••••••••••••••••• ❖${NC}"
-    qrencode -t ANSIUTF8 "$PROMO_LINK"
-    echo -e "${GREEN}Сканируйте QR для перехода на хостинг${NC}"
-    echo -e "------------------------------------------------------"
-    read -p "Нажмите [ENTER], чтобы войти в меню управления..."
+    # do nothing
 }
 
 # --- ПАНЕЛЬ ДАННЫХ ---
@@ -106,11 +92,11 @@ menu_install() {
     esac
 
     echo -e "${YELLOW}[*] Настройка прокси...${NC}"
-    SECRET=$(docker run --rm nineseconds/mtg:latest generate-secret --hex "$DOMAIN")
+    SECRET=$(docker run --rm nineseconds/mtg:2.2 generate-secret --hex "$DOMAIN")
     docker stop mtproto-proxy &>/dev/null && docker rm mtproto-proxy &>/dev/null
     
     docker run -d --name mtproto-proxy --restart always -p "$PORT":"$PORT" \
-        nineseconds/mtg:latest simple-run -n 1.1.1.1 -i prefer-ipv4 0.0.0.0:"$PORT" "$SECRET" > /dev/null
+        nineseconds/mtg:2.2 simple-run -n 1.1.1.1 -i prefer-ipv4 0.0.0.0:"$PORT" "$SECRET" > /dev/null
     
     clear
     show_config
