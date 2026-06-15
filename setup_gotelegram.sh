@@ -38,11 +38,6 @@ get_ip() {
     echo "$ip" | grep -E -o '([0-9]{1,3}\.){3}[0-9]{1,3}' | head -n 1
 }
 
-# --- 1) ПРОМО ПРИ ЗАПУСКЕ ---
-show_promo() {
-    # do nothing
-}
-
 # --- ПАНЕЛЬ ДАННЫХ ---
 show_config() {
     if ! docker ps | grep -q "mtproto-proxy"; then echo -e "${RED}Прокси не найден!${NC}"; return; fi
@@ -117,21 +112,18 @@ show_exit() {
 # --- СТАРТ СКРИПТА ---
 check_root
 install_deps
-show_promo # Промо теперь только один раз при старте
 
 while true; do
     echo -e "\n${MAGENTA}=== GoTelegram Manager (by anten-ka) ===${NC}"
     echo -e "1) ${GREEN}Установить / Обновить прокси${NC}"
     echo -e "2) Показать данные подключения${NC}"
-    echo -e "3) ${YELLOW}Показать PROMO снова${NC}"
-    echo -e "4) ${RED}Удалить прокси${NC}"
+    echo -e "3) ${RED}Удалить прокси${NC}"
     echo -e "0) Выход${NC}"
     read -p "Пункт: " m_idx
     case $m_idx in
         1) menu_install ;;
         2) clear; show_config; read -p "Нажмите Enter..." ;;
-        3) show_promo ;;
-        4) docker stop mtproto-proxy && docker rm mtproto-proxy && echo "Удалено" ;;
+        3) docker stop mtproto-proxy && docker rm mtproto-proxy && echo "Удалено" ;;
         0) show_exit ;;
         *) echo "Неверный ввод" ;;
     esac
